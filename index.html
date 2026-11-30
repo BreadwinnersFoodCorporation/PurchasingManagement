@@ -3,45 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Purchasing Management</title>
+  <title>ARTOS</title>
+  <link rel="icon" type="image/svg+xml" href="icons/artos.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#f5f3f0">
   <style>
-    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0b0706; }
+    /* Same light background as the ARTOS splash, so there is no dark flash while the app loads */
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #f5f3f0; }
     iframe { display: block; width: 100%; height: 100%; border: none; }
 
     /* Floating "Update available" button: stays until clicked */
     #updateBtn[hidden] { display: none; }
     #updateBtn {
       position: fixed; right: 22px; bottom: 22px; z-index: 2147483647;
-      display: flex; align-items: center; gap: 12px; padding: 11px 18px 11px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 16px; cursor: pointer;
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; color: #fff; text-align: left;
-      background: linear-gradient(135deg, #C26112, #e5001c);
-      box-shadow: 0 14px 34px -8px rgba(229, 0, 28, 0.6);
+      display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px;
+      border: 0; border-radius: 16px; cursor: pointer;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; color: #f6ead9; text-align: left;
+      background: #2b1d16;
+      box-shadow: 0 14px 34px -10px rgba(43, 29, 22, 0.55);
       animation: ubIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both, ubPulse 2.4s ease-in-out 0.6s infinite;
+      transition: transform 0.2s ease;
     }
-    #updateBtn:hover { filter: brightness(1.08); transform: translateY(-2px); }
+    #updateBtn:hover { transform: translateY(-2px); }
     #updateBtn .ub-icon {
-      width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      background: rgba(255, 255, 255, 0.18); font-size: 18px; font-weight: 900;
+      width: 38px; height: 38px; flex-shrink: 0; border-radius: 11px;
+      display: flex; align-items: center; justify-content: center; background: rgba(246, 234, 217, 0.08);
     }
-    #updateBtn:hover .ub-icon, #updateBtn.loading .ub-icon { animation: ubSpin 0.9s linear infinite; }
+    #updateBtn .ub-icon svg { width: 24px; height: auto; overflow: visible; }
+    #updateBtn .ub-icon path { transform-box: view-box; }
+    #updateBtn:hover .ub-icon path, #updateBtn.loading .ub-icon path { animation: ubLoop 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite; }
+    #updateBtn .ub-icon path:nth-child(2) { animation-delay: 0.12s; }
+    #updateBtn .ub-icon path:nth-child(3) { animation-delay: 0.24s; }
     #updateBtn .ub-text { display: flex; flex-direction: column; line-height: 1.25; }
     #updateBtn .ub-text strong { font-size: 13.5px; font-weight: 800; letter-spacing: 0.2px; }
-    #updateBtn .ub-text small { font-size: 11px; font-weight: 600; opacity: 0.85; }
-    #updateBtn.loading { pointer-events: none; animation: none; opacity: 0.9; }
+    #updateBtn .ub-text strong::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-radius: 50%; background: #e07b2a; vertical-align: 1px; }
+    #updateBtn .ub-text small { font-size: 11px; font-weight: 500; color: rgba(246, 234, 217, 0.7); }
+    #updateBtn.loading { pointer-events: none; animation: none; opacity: 0.92; }
 
     @keyframes ubIn { from { opacity: 0; transform: translateY(20px) scale(0.96); } to { opacity: 1; transform: none; } }
-    @keyframes ubPulse { 0%, 100% { box-shadow: 0 14px 34px -8px rgba(229, 0, 28, 0.6), 0 0 0 0 rgba(229, 0, 28, 0.45); } 50% { box-shadow: 0 14px 34px -8px rgba(229, 0, 28, 0.6), 0 0 0 10px rgba(229, 0, 28, 0); } }
-    @keyframes ubSpin { to { transform: rotate(360deg); } }
+    @keyframes ubPulse { 0%, 100% { box-shadow: 0 14px 34px -10px rgba(43, 29, 22, 0.55), 0 0 0 0 rgba(224, 123, 42, 0.45); } 50% { box-shadow: 0 14px 34px -10px rgba(43, 29, 22, 0.55), 0 0 0 10px rgba(224, 123, 42, 0); } }
+    @keyframes ubLoop { 0% { opacity: 0; transform: translate(-170px, 295px); } 30%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(170px, -295px); } }
     @media (max-width: 600px) { #updateBtn { right: 14px; bottom: 14px; } }
+    @media (prefers-reduced-motion: reduce) { #updateBtn, #updateBtn .ub-icon path { animation: none !important; } }
   </style>
 </head>
 <body>
-  <iframe id="appFrame" title="Purchasing Management"></iframe>
+  <iframe id="appFrame" title="ARTOS"></iframe>
 
   <button id="updateBtn" type="button" onclick="applyUpdate()" hidden>
-    <span class="ub-icon">&#10227;</span>
+    <span class="ub-icon" aria-hidden="true"><svg viewBox="-600 -24 1200 1046"><path d="M0,0 L127,220 L-3.5,446 L-146,446 L173,999 L-170,999 L-52,794 L-201,794 L-330,571 Z" fill="#f6ead9"/><path d="M140,446 L199,344.5 L577,999 L326,999 L7,446 Z" fill="#e07b2a"/><path d="M-402,696 L-577,999 L-322,999 L-204,794 L-345,794 Z" fill="#f6ead9"/></svg></span>
     <span class="ub-text">
       <strong id="ubTitle">Update available</strong>
       <small>Save your work, then click to update</small>
@@ -51,7 +62,7 @@
   <script>
     // Used only if version.json cannot be read
     const FALLBACK = {
-      version: '15.2',
+      version: '1.1',
       url: 'https://script.google.com/macros/s/AKfycbxfGTcyEqoibbSUo22TpcRPn60kiBM5xBdC1ZUH5v0hfUxdtJfOeRkOWAjpKMMPAuxttQ/exec'
     };
     const CHECK_EVERY_MS = 60 * 1000; // look for a new version every minute
@@ -75,7 +86,7 @@
 
     function start(cfg) {
       running = cfg;
-      setTitle('Purchasing Management v' + cfg.version);
+      setTitle('ARTOS v' + cfg.version);
       document.getElementById('appFrame').src = cfg.url;
     }
 
@@ -87,7 +98,7 @@
           pending = latest;
           document.getElementById('ubTitle').textContent = 'Update available \u00b7 v' + latest.version;
           document.getElementById('updateBtn').hidden = false;
-          setTitle('\u{1F504} Update to v' + latest.version + ' \u00b7 Purchasing Management v' + running.version);
+          setTitle('Update to v' + latest.version + ' \u00b7 ARTOS v' + running.version);
         }
       } catch (e) { /* offline or GitHub busy: try again next minute */ }
     }
