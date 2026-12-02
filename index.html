@@ -20,8 +20,8 @@
       display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px;
       border: 0; border-radius: 16px; cursor: pointer;
       font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; color: #f6ead9; text-align: left;
-      background: #2b1d16;
-      box-shadow: 0 14px 34px -10px rgba(43, 29, 22, 0.55);
+      background: #14213d;
+      box-shadow: 0 14px 34px -10px rgba(20, 33, 61, 0.55);
       animation: ubIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both, ubPulse 2.4s ease-in-out 0.6s infinite;
       transition: transform 0.2s ease;
     }
@@ -37,12 +37,12 @@
     #updateBtn .ub-icon path:nth-child(3) { animation-delay: 0.24s; }
     #updateBtn .ub-text { display: flex; flex-direction: column; line-height: 1.25; }
     #updateBtn .ub-text strong { font-size: 13.5px; font-weight: 800; letter-spacing: 0.2px; }
-    #updateBtn .ub-text strong::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-radius: 50%; background: #e07b2a; vertical-align: 1px; }
+    #updateBtn .ub-text strong::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-radius: 50%; background: #6fa3d8; vertical-align: 1px; }
     #updateBtn .ub-text small { font-size: 11px; font-weight: 500; color: rgba(246, 234, 217, 0.7); }
     #updateBtn.loading { pointer-events: none; animation: none; opacity: 0.92; }
 
     @keyframes ubIn { from { opacity: 0; transform: translateY(20px) scale(0.96); } to { opacity: 1; transform: none; } }
-    @keyframes ubPulse { 0%, 100% { box-shadow: 0 14px 34px -10px rgba(43, 29, 22, 0.55), 0 0 0 0 rgba(224, 123, 42, 0.45); } 50% { box-shadow: 0 14px 34px -10px rgba(43, 29, 22, 0.55), 0 0 0 10px rgba(224, 123, 42, 0); } }
+    @keyframes ubPulse { 0%, 100% { box-shadow: 0 14px 34px -10px rgba(20, 33, 61, 0.55), 0 0 0 0 rgba(15, 76, 129, 0.45); } 50% { box-shadow: 0 14px 34px -10px rgba(20, 33, 61, 0.55), 0 0 0 10px rgba(15, 76, 129, 0); } }
     @keyframes ubLoop { 0% { opacity: 0; transform: translate(-170px, 295px); } 30%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(170px, -295px); } }
     @media (max-width: 600px) { #updateBtn { right: 14px; bottom: 14px; } }
     @media (prefers-reduced-motion: reduce) { #updateBtn, #updateBtn .ub-icon path { animation: none !important; } }
@@ -52,7 +52,7 @@
   <iframe id="appFrame" title="ARTOS"></iframe>
 
   <button id="updateBtn" type="button" onclick="applyUpdate()" hidden>
-    <span class="ub-icon" aria-hidden="true"><svg viewBox="-600 -24 1200 1046"><path d="M0,0 L127,220 L-3.5,446 L-146,446 L173,999 L-170,999 L-52,794 L-201,794 L-330,571 Z" fill="#f6ead9"/><path d="M140,446 L199,344.5 L577,999 L326,999 L7,446 Z" fill="#e07b2a"/><path d="M-402,696 L-577,999 L-322,999 L-204,794 L-345,794 Z" fill="#f6ead9"/></svg></span>
+    <span class="ub-icon" aria-hidden="true"><svg viewBox="-600 -24 1200 1046"><path d="M0,0 L127,220 L-3.5,446 L-146,446 L173,999 L-170,999 L-52,794 L-201,794 L-330,571 Z" fill="#f6ead9"/><path d="M140,446 L199,344.5 L577,999 L326,999 L7,446 Z" fill="#6fa3d8"/><path d="M-402,696 L-577,999 L-322,999 L-204,794 L-345,794 Z" fill="#f6ead9"/></svg></span>
     <span class="ub-text">
       <strong id="ubTitle">Update available</strong>
       <small>Save your work, then click to update</small>
@@ -62,7 +62,7 @@
   <script>
     // Used only if version.json cannot be read
     const FALLBACK = {
-      version: '1.1',
+      version: '1.2',
       url: 'https://script.google.com/macros/s/AKfycbyYnvUU3v7ovAgVme-WCVtHpl1Af4V0T9PY7wmC6shaBUqUqq1uYOKp4q3D-n-gQS8evg/exec'
     };
     const CHECK_EVERY_MS = 60 * 1000; // look for a new version every minute
